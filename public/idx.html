@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        
+        body {
+            background: black;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+       
+        .container {
+    width: 120%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgb(17,11,124);
+    background: linear-gradient(90deg, rgba(17,11,124,1) 1%, rgba(8,4,64,1) 56%, rgba(41,33,77,0.9389880952380952) 98%);
+    border-radius: 10px;
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.06), 0 2px 5px 0 rgba(0,0,0,.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+}
+        .chat-header {
+            background-color: #128C7E; /* Lighter green header */
+            color: white;
+            padding: 10px 16px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-image: url('https://web.whatsapp.com/img/bg-chat-tile-dark_a4be512e7195b6b733d9110b408f075d.png');
+        }
+        .message {
+            max-width: 65%;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 21px;
+            border-radius: 7.5px;
+            position: relative;
+            box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+        }
+        .left{
+    float:left;
+    clear: both;
+}
+.right{
+    float:right;
+    clear:both;
+}
+        .message::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: inherit;
+            z-index: -1;
+        }
+        .left {
+            align-self: flex-start;
+            background-color: #ffffff;
+        }
+        .left::before {
+            left: -6px;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+        .right {
+            align-self: flex-end;
+            background-color: #DCF8C6;
+        }
+        .right::before {
+            right: -6px;
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+        #send-container {
+    display: flex;
+    padding: 10px;
+    background-color: rgba(8,4,64,0.9); /* Darker shade from the gradient */
+}
+#messageinp {
+    flex-grow: 1;
+    padding: 12px 15px;
+    margin: 5px 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 21px;
+    background-color: rgba(41,33,77,0.8); /* Lighter shade from the gradient */
+    color: white;
+}
+.btn {
+    cursor: pointer;
+    padding: 12px 15px;
+    background-color: rgba(17,11,124,0.9); /* Brighter shade from the gradient */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.left {
+    align-self: flex-start;
+    background-color: rgba(41,33,77,0.9); /* Lighter shade from the gradient */
+    color: white;
+}
+
+.right {
+    align-self: flex-end;
+    background-color: rgba(17,11,124,0.9); /* Brighter shade from the gradient */
+    color: white;
+}
+        
+        
+        
+    </style>
+    <script src="/socket.io/socket.io.js"></script> 
+</head>
+<body>
+    
+    <div class="container">       
+        <div class="chat-messages">     
+        </div>
+
+        <div class="send">
+            <form action="#" id="send-container">
+                <input type="text" id="messageinp" placeholder="Type a message">
+                <button onclick="get" class="btn" type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+    
+    
+
+    <script defer  type="module" src="idx.js"></script>  
+  
+    
+</body>
+</html>
