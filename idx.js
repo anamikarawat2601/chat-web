@@ -30,7 +30,7 @@ io.on('connection',socket=>{
     });
      
 })
-app.get('/baate', (req, res) => {
+app.get('/home', (req, res) => {
     return res.sendFile(path.join(__dirname,"public", "home.html"));
 });
 app.get('/login', (req, res) => {
