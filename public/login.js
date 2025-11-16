@@ -1,23 +1,50 @@
 console.log("Welcome to the login page");
 
-const btn = document.getElementById('btn');
+const form = document.getElementById('loginForm');
+const roomInput = document.getElementById('room');
+const nameInput = document.getElementById('name');
+const roomError = document.getElementById('room-error');
+const nameError = document.getElementById('name-error');
 
-btn.addEventListener('click', (e) => {
-    e.preventDefault(); // Prevent form submission and page reload
-  let nickname = document.getElementById('name').value;
+function clearError(input, errorEl) {
+  input.classList.remove('error');
+  errorEl.textContent = '';
+}
 
-  // If nickname is null or empty, set default value
-  if (!nickname) { 
-    alert("Please fill in both the room name and nickname to continue."); 
-    return;
-    //nickname = "unknown";
+function showError(input, errorEl, message) {
+  input.classList.add('error');
+  errorEl.textContent = message;
+}
+
+roomInput.addEventListener('input', () => clearError(roomInput, roomError));
+nameInput.addEventListener('input', () => clearError(nameInput, nameError));
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const room = roomInput.value.trim();
+  const nickname = nameInput.value.trim();
+  let valid = true;
+
+  clearError(roomInput, roomError);
+  clearError(nameInput, nameError);
+
+  if (!room) {
+    showError(roomInput, roomError, 'Room name is required');
+    valid = false;
   }
 
-  console.log(`Nickname: ${nickname}`);
+  if (!nickname) {
+    showError(nameInput, nameError, 'Nickname is required');
+    valid = false;
+  }
 
-  // Store the nickname in localStorage
+  if (!valid) return;
+
+  console.log(`Room: ${room} | Nickname: ${nickname}`);
+
+  localStorage.setItem('room', room);
   localStorage.setItem('nickname', nickname);
 
-  // Navigate to idx.html
   window.location.href = "idx.html";
 });

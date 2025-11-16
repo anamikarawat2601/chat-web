@@ -7,8 +7,17 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <style>
         
+        :root{
+            --bg1:#0e1621; /* Telegram dark tones */
+            --bg2:#1b2430;
+            --bg3:#253447;
+            --bubble-in:#ffffff;
+            --bubble-out:#e3f2fd;
+            --text-dark:#0b0e14;
+            --text-light:#e8edf3;
+        }
         body {
-            background: black;
+            background: radial-gradient(1200px 800px at 10% 10%, var(--bg3) 0%, var(--bg2) 40%, var(--bg1) 100%);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 0;
@@ -23,10 +32,9 @@
     width: 120%;
     max-width: 1200px;
     margin: 0 auto;
-    background: rgb(17,11,124);
-    background: linear-gradient(90deg, rgba(17,11,124,1) 1%, rgba(8,4,64,1) 56%, rgba(41,33,77,0.9389880952380952) 98%);
-    border-radius: 10px;
-    box-shadow: 0 1px 1px 0 rgba(0,0,0,.06), 0 2px 5px 0 rgba(0,0,0,.2);
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -41,81 +49,55 @@
         }
         .chat-messages {
             flex-grow: 1;
-            padding: 20px;
+            padding: 20px 16px;
             overflow-y: auto;
-            background-image: url('https://web.whatsapp.com/img/bg-chat-tile-dark_a4be512e7195b6b733d9110b408f075d.png');
+            background: transparent;
         }
-        .message {
-            max-width: 65%;
-            padding: 8px 10px;
-            margin-bottom: 12px;
-            font-size: 15px;
-            line-height: 21px;
-            border-radius: 7.5px;
-            position: relative;
-            box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+        .row{display:flex; gap:8px; margin:4px 0;}
+        .row.outgoing{justify-content:flex-end;}
+        .avatar{width:28px;height:28px;border-radius:50%;background:#456; color:#fff; display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+        .bubble{max-width:72%; padding:6px 10px; border-radius:18px; position:relative; box-shadow: 0 1px 2px rgba(0,0,0,.15);}        
+        .bubble.incoming{background: var(--bubble-in); color: var(--text-dark); border:1px solid rgba(0,0,0,.06);} 
+        .bubble.outgoing{background: var(--bubble-out); color: var(--text-dark);} 
+        .bubble .m-header{font-size:12px;font-weight:600;margin-bottom:2px;opacity:.85}
+        .bubble .m-content{display:flex;align-items:flex-end;gap:6px;}
+        .bubble .m-body{flex:1;white-space:pre-wrap;word-wrap:break-word;line-height:1.4;}
+        .bubble .time{font-size:9px;opacity:.5;white-space:nowrap;align-self:flex-end;margin-bottom:1px;}
+        .bubble.incoming::after{
+            content:""; position:absolute; left:-4px; bottom:0; width:10px; height:10px; background:inherit; border-left:1px solid rgba(0,0,0,.06); border-bottom:1px solid rgba(0,0,0,.06); transform: rotate(45deg) translate(2px,2px); border-bottom-left-radius:3px;
         }
-        .left{
-    float:left;
-    clear: both;
-}
-.right{
-    float:right;
-    clear:both;
-}
-        .message::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            width: 12px;
-            height: 12px;
-            background-color: inherit;
-            z-index: -1;
-        }
-        .left {
-            align-self: flex-start;
-            background-color: #ffffff;
-        }
-        .left::before {
-            left: -6px;
-            clip-path: polygon(100% 0, 0 100%, 100% 100%);
-        }
-        .right {
-            align-self: flex-end;
-            background-color: #DCF8C6;
-        }
-        .right::before {
-            right: -6px;
-            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        .bubble.outgoing::after{
+            content:""; position:absolute; right:-4px; bottom:0; width:10px; height:10px; background:inherit; transform: rotate(45deg) translate(-2px,2px); border-bottom-right-radius:3px;
         }
         #send-container {
     display: flex;
     padding: 10px;
     background-color: rgba(8,4,64,0.9); /* Darker shade from the gradient */
 }
+.send{position:relative}
 #messageinp {
     flex-grow: 1;
     padding: 12px 15px;
     margin: 5px 10px;
     font-size: 16px;
-    border: none;
-    border-radius: 21px;
-    background-color: rgba(41,33,77,0.8); /* Lighter shade from the gradient */
-    color: white;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    background-color: rgba(255,255,255,0.08);
+    color: var(--text-light);
 }
 .btn {
     cursor: pointer;
     padding: 12px 15px;
-    background-color: rgba(17,11,124,0.9); /* Brighter shade from the gradient */
+    background-color: rgba(255,255,255,0.08);
     color: white;
     border: none;
-    border-radius: 50%;
+    border-radius: 12px;
     font-size: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.left {
+.
     align-self: flex-start;
     background-color: rgba(41,33,77,0.9); /* Lighter shade from the gradient */
     color: white;
@@ -134,15 +116,29 @@
 </head>
 <body>
     
-    <div class="container">       
+    <div class="container">  
+        <div class="chat-header" style="display:flex;align-items:center;gap:16px;">
+            <div style="flex:1;display:flex;flex-direction:column;">
+                <span id="roomName" style="font-weight:600;font-size:16px"></span>
+                <small id="userCount" style="opacity:.8;font-size:12px"></small>
+            </div>
+            <button id="leaveBtn" style="background:#ff4d4f;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;">Leave</button>
+            <button id="changeRoomBtn" style="background:#0052cc;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;">Change Room</button>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#fff;cursor:pointer;">
+              <input type="checkbox" id="soundToggle" checked style="accent-color:#fff;"> Sound
+            </label>
+        </div>     
+        <div id="typing" class="typing-indicator" style="min-height:18px;padding:0 16px;color:#e0e0e0;font-size:12px;font-style:italic;"></div>
         <div class="chat-messages">     
         </div>
-
         <div class="send">
-            <form action="#" id="send-container">
-                <input type="text" id="messageinp" placeholder="Type a message">
-                <button onclick="get" class="btn" type="submit"><i class="fas fa-paper-plane"></i></button>
+            <form action="#" id="send-container" style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="emojiBtn" class="btn" style="border-radius:12px;font-size:16px;width:42px;height:42px;">😊</button>
+                <input type="text" id="messageinp" placeholder="Type a message (Enter to send, Shift+Enter newline)">
+                <button class="btn" type="submit" style="border-radius:12px;width:48px;height:48px;"><i class="fas fa-paper-plane"></i></button>
             </form>
+            <div id="emojiPanel" class="emoji-panel" style="display:none;position:absolute;bottom:80px;background:#1f1f2e;padding:8px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.4);max-width:220px;flex-wrap:wrap;font-size:20px;gap:4px;">
+            </div>
         </div>
     </div>
     
